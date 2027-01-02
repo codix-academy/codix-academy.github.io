@@ -41,9 +41,9 @@ const body="이번 챕터에서는 "+topic+"의 '"+lessonTitle+"'을(를) 학습
 const example="작은 예제를 만들 때는 먼저 목표와 입력값을 적고, "+lessonTitle+"을(를) 적용한 뒤 예상 결과와 실제 결과를 비교해. 한 번에 여러 요소를 바꾸지 말고 한 가지 조건씩 바꾸며 동작 차이를 기록해.";
 const exercise="연습 과제: "+topic+"에서 "+lessonTitle+"을(를) 사용하는 아주 작은 사례를 설계해. (1) 해결할 문제를 한 문장으로 적기 (2) 필요한 데이터와 처리 단계 나누기 (3) 예상 결과 기록하기 (4) 경계 조건을 바꿔 다시 확인하기.";
 const q=[
-{question:"이번 챕터에서 가장 먼저 확인해야 할 것은 무엇일까?",options:["기능의 목적과 적용할 문제를 파악한다","모든 문법을 한 번에 암기한다","검증 없이 가장 복잡한 예제를 작성한다","오류가 나면 원인을 확인하지 않고 코드를 지운다"],answer:0,explanation:"기능이 해결하는 문제와 사용 시점을 알아야 올바르게 적용할 수 있어."},
-{question:"예제를 분석할 때 가장 좋은 방법은?",options:["입력·처리·예상 결과를 나누고 실행 결과와 비교한다","코드를 읽지 않고 결과를 추측한다","여러 조건을 동시에 바꾼다","실행 결과가 다르면 무조건 도구 탓으로 돌린다"],answer:0,explanation:"입력, 처리 과정, 결과를 분리하면 동작 원인을 추적하기 쉬워."},
-{question:"학습한 기능을 제대로 이해했는지 확인하는 방법은?",options:["조건을 바꾼 새 사례에 적용하고 결과를 설명한다","예제 화면만 보고 넘어간다","정답 코드를 복사한 뒤 실행하지 않는다","이름만 기억하고 사용 목적은 생략한다"],answer:0,explanation:"새로운 조건에 적용하고 결과를 설명할 수 있어야 이해했다고 볼 수 있어."}
+{question:"'"+chapterTitle+"' 챕터에서 반드시 이해해야 할 핵심 목표는 무엇일까?",options:[objective,"관련 없는 기능의 이름을 외우는 것","실행 결과를 확인하지 않고 코드를 복사하는 것","모든 문제를 한 번에 복잡하게 구현하는 것"],answer:0,explanation:"이 챕터의 목표는 "+objective+"이야."},
+{question:"'"+chapterTitle+"'을(를) 실제 문제에 적용하는 가장 좋은 순서는?",options:["목표와 입력을 정리하고 작은 예제로 적용한 뒤 결과를 검증한다","코드를 먼저 길게 작성하고 나중에 목적을 생각한다","여러 기능을 한꺼번에 바꾸고 결과를 추측한다","오류가 발생해도 실행 결과를 기록하지 않는다"],answer:0,explanation:"작은 단위로 적용하고 결과를 확인해야 원인을 추적하고 개념을 정확히 익힐 수 있어."},
+{question:"'"+chapterTitle+"' 학습을 마쳤다고 판단할 수 있는 기준은?",options:["새로운 조건의 예제에 적용하고 동작 이유를 설명할 수 있다","강의 제목을 기억한다","예제 코드를 복사해 둔다","문제를 읽지 않고 정답을 선택한다"],answer:0,explanation:"새로운 상황에 적용하고 결과를 설명하는 것이 이해도를 확인하는 가장 좋은 방법이야."}
 ];
 return {number:chapterNo,title:chapterTitle,objective,body,example,exercise,quiz:q};
 }
@@ -59,7 +59,7 @@ const lessonTitle=titles[i]||("심화 응용 "+(i+1));
 const names=customPlan?customPlan[i][1]:chapterNames.slice(0,(i%3===0)?4:3);
 const chapters=names.map((n,j)=>makeChapter(topic,group,i+1,lessonTitle,j+1,n));
 const summary=topic+" "+lessonTitle+" 강의에서 배운 핵심 개념을 정리하고, 실제 상황에 적용하는 능력을 확인해.";
-const finalQuiz=Array.from({length:10},(_,j)=>({question:["이번 강의의 핵심 개념을 적용하기 전에 가장 먼저 할 일은?","예제의 실행 결과가 예상과 다를 때 가장 적절한 접근은?","배운 기능을 새로운 문제에 적용할 때 중요한 것은?","여러 단계로 이루어진 문제를 다루는 좋은 방법은?","학습한 개념을 검증하는 방법으로 알맞은 것은?"][j%5],options:["요구사항과 입력·출력 조건을 먼저 정리한다","코드를 무작정 크게 늘린다","검증을 생략하고 결과를 가정한다","오류 메시지를 무시한다"],answer:0,explanation:"문제 조건을 먼저 정리하고, 작은 단계로 구현·검증하는 것이 안정적인 접근이야."}));
+const finalQuiz=chapters.flatMap(ch=>ch.quiz).slice(0,10);
 lessons.push({number:i+1,title:lessonTitle,chapters,summary,finalQuiz});
 }
 return {topic,group,count,description:groupDescriptions[group],lessons};
