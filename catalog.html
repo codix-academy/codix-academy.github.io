@@ -15,7 +15,7 @@ main{max-width:1440px;margin:auto;padding:64px clamp(16px,4vw,56px) 90px}.eyebro
 .filters{display:flex;gap:9px;overflow-x:auto;padding:3px 1px 10px;scrollbar-width:thin;scrollbar-color:#39496b transparent}
 .filter{white-space:nowrap;border:1px solid var(--line);background:#111a30;color:#b9c5dc;border-radius:999px;padding:10px 15px;font-size:13px;cursor:pointer;transition:.18s}
 .filter:hover{border-color:#7188e8;color:white}.filter.active{background:#7188e8;color:#080f25;border-color:#8298ff;font-weight:800}
-.meta{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px;margin:17px 2px 18px}.meta strong{color:#e9edff}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin:17px 2px 18px}.meta strong{color:#e9edff}.meta-right{display:flex;align-items:center;gap:12px}.sort-select{background:#111a30;color:#e5eaff;border:1px solid #354565;border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer;outline:none}.sort-select:focus{border-color:#8298ff}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
 .tile{aspect-ratio:1;min-width:0;border:1px solid #283956;border-radius:20px;background:linear-gradient(145deg,#16223c,#10182b);padding:15px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .18s,border-color .18s,background .18s;position:relative;overflow:hidden}
 .tile:before{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:#8298ff0d;right:-40px;top:-40px}
@@ -34,7 +34,7 @@ footer{text-align:center;border-top:1px solid #202e49;padding:26px;color:#71809d
 <main>
 <section class="intro"><div class="eyebrow">CODIX ACADEMY · LEARNING LIBRARY</div><h1>무엇을 배워볼까?</h1><p>배우고 싶은 언어와 기술을 선택해봐. 다양한 분야의 학습 콘텐츠를 한곳에서 만나볼 수 있어.</p></section>
 <section class="toolbar" aria-label="카테고리 필터"><div class="filters" id="filters"></div></section>
-<div class="meta"><span id="categoryName">전체</span><span><strong id="count">100</strong>개 항목</span></div>
+<div class="meta"><span id="categoryName">전체</span><div class="meta-right"><label for="sortSelect">정렬</label><select class="sort-select" id="sortSelect" aria-label="언어 정렬"><option value="popular">인기순</option><option value="asc">가나다순</option><option value="desc">가나다 역순</option></select><span><strong id="count">100</strong>개 항목</span></div></div>
 <section class="grid" id="grid" aria-live="polite"></section><div class="empty" id="empty">이 카테고리에 항목이 없어.</div>
 </main>
 <footer>© CODIX Academy · Learn to Code. Build the Future.</footer>
@@ -51,10 +51,10 @@ const groups=[
 ];
 const all=groups.flatMap(g=>g.items.map(name=>({name,group:g.name})));
 const filters=document.getElementById('filters'),grid=document.getElementById('grid');
-let active='전체';
+let active='전체';\nlet sortMode='popular';\nconst popularOrder=['Python','JavaScript','Java','C','C++','C#','TypeScript','Go','Rust','PHP','Kotlin','Swift','HTML','CSS','SQL','Bash','PowerShell','Dart','Ruby','Lua','R','MATLAB','Assembly','WebAssembly'];\nconst popularityRank=new Map(popularOrder.map((name,index)=>[name,index]));\ndocument.getElementById('sortSelect').addEventListener('change',event=>{sortMode=event.target.value;renderTiles()});\nfunction compareNames(a,b){return a.name.localeCompare(b.name,'en',{numeric:true,sensitivity:'base'});}
 const shortName=n=>n.replace('Assembly','ASM').replace('Visual Basic','VB').replace('Common Lisp','CL').replace('Wolfram Language','WL').replace('SystemVerilog','SV').replace('PowerShell','PS').replace('WebAssembly','WASM').replace('Objective-C','Obj-C').replace('PL/pgSQL','pgSQL').replace('PL/SQL','PL').replace('AArch64','A64').replace('RISC-V','RV');
 function renderFilters(){['전체',...groups.map(g=>g.name)].forEach(name=>{const b=document.createElement('button');b.className='filter'+(name===active?' active':'');b.textContent=name;b.type='button';b.setAttribute('aria-pressed',String(name===active));b.addEventListener('click',()=>{active=name;renderFilters();renderTiles()});filters.appendChild(b)})}
-function renderTiles(){const items=active==='전체'?all:all.filter(x=>x.group===active);grid.replaceChildren();items.forEach(item=>{const tile=document.createElement('article');tile.className='tile';tile.tabIndex=0;tile.setAttribute('aria-label',item.name+' 배우기');const symbol=document.createElement('div');symbol.className='symbol';symbol.textContent=shortName(item.name).slice(0,5);const bottom=document.createElement('div');const title=document.createElement('div');title.className='tile-name';title.textContent=item.name;const cat=document.createElement('div');cat.className='tile-category';cat.textContent=item.group;bottom.append(title,cat);tile.append(symbol,bottom);grid.append(tile)});document.getElementById('count').textContent=items.length;document.getElementById('categoryName').textContent=active;document.getElementById('empty').style.display=items.length?'none':'block'}
+function renderTiles(){const items=(active==='전체'?all:all.filter(x=>x.group===active)).slice();if(sortMode==='asc')items.sort(compareNames);else if(sortMode==='desc')items.sort((a,b)=>compareNames(b,a));else items.sort((a,b)=>(popularityRank.get(a.name)??999)-(popularityRank.get(b.name)??999)||compareNames(a,b));grid.replaceChildren();items.forEach(item=>{const tile=document.createElement('article');tile.className='tile';tile.tabIndex=0;tile.setAttribute('aria-label',item.name+' 배우기');const symbol=document.createElement('div');symbol.className='symbol';symbol.textContent=shortName(item.name).slice(0,5);const bottom=document.createElement('div');const title=document.createElement('div');title.className='tile-name';title.textContent=item.name;const cat=document.createElement('div');cat.className='tile-category';cat.textContent=item.group;bottom.append(title,cat);tile.append(symbol,bottom);grid.append(tile)});document.getElementById('count').textContent=items.length;document.getElementById('categoryName').textContent=active;document.getElementById('empty').style.display=items.length?'none':'block'}
 renderFilters();renderTiles();
 </script>
 </body>
