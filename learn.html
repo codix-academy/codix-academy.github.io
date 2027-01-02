@@ -154,7 +154,7 @@ return {lang:"Python",code};
 }
 if(extraSamples[t])return {lang:extraSamples[t][1],code:extraSamples[t][0]};if(codeSamples[t])return codeSamples[t];if(g==="Database & Data")return {lang:t,code:"-- 데이터 조회 예제\nSELECT id, name\nFROM sample_table\nWHERE active = TRUE\nORDER BY name;"};if(g==="Web & App")return {lang:t,code:"<!-- 화면 구성 예제 -->\n<main class=\"lesson-card\">\n  <h1>학습 제목</h1>\n  <p>내용을 표시합니다.</p>\n</main>\n\n/* 스타일 또는 컴포넌트 로직은\n   사용하는 기술의 문법에 맞춰 작성해. */"};if(g==="Automation & Education")return {lang:t,code:"# 자동화 흐름 예제\nfor item in input_items:\n    if is_valid(item):\n        process(item)\n    else:\n        report_error(item)"};if(g==="AI, Science & Mathematics")return {lang:t,code:"% 계산 흐름 예제\ndata = [12, 15, 18, 21];\naverage = mean(data);\nplot(data);\ndisp(average);"};return {lang:t,code:"// 학습용 구조 예제\n// 1. 입력을 준비한다.\n// 2. 조건에 따라 처리한다.\n// 3. 결과를 확인한다.\n\ninput = getInput();\nresult = process(input);\nshow(result);"}}
 function slide(title,label,body,extra=""){return {title,label,body,extra}}
-function buildSteps(lesson,index){const out=[];lesson.chapters.forEach((ch,j)=>{const sample=sampleFor(topic,course.group,ch.title);out.push(slide((index+1)+"-"+(j+1)+" "+ch.title,"CHAPTER "+(j+1)+" · 개념 시작",ch.body,'<div class="concept"><h3>이번 챕터의 학습 목표</h3><p>'+safe(ch.objective)+'</p></div><div class="panel"><h3>먼저 생각해보기</h3><p>'+safe("이 개념이 없다면 "+topic+"으로 어떤 문제를 해결하기 어려울까? 실제로 필요한 상황을 한 가지 떠올려 봐.")+'</p></div>'));out.push(slide(ch.title+"의 핵심 원리","핵심 개념 자세히 보기",ch.body+" "+course.description+" 이 개념을 사용할 때는 문법 자체뿐 아니라 실행 순서, 데이터의 형태, 예상 가능한 결과를 함께 확인해야 해.",'<div class="numbered"><div>목적을 먼저 확인하고 어떤 문제를 해결하는 기능인지 정리해.</div><div>입력과 처리 과정, 출력 또는 상태 변화를 구분해.</div><div>정상적인 경우뿐 아니라 비어 있는 값이나 경계 조건도 생각해.</div><div>작은 예제로 실행한 다음 결과를 직접 검증해.</div></div>'));out.push(slide("실제 코드로 확인하기","CODE WALKTHROUGH", "아래는 "+topic+" 문법을 사용한 예제야. 코드를 위에서 아래로 읽고 각 줄이 어떤 역할을 하는지 확인해.",'<div class="code-wrap"><div class="code-top"><span>'+safe(sample.lang)+' · example</span><button class="copy" type="button" data-copy>코드 복사</button></div><pre><code>'+safe(sample.code)+'</code></pre><div class="code-note">코드를 직접 수정하고 실행해 보자. 연결된 실행 환경에서 실제 결과를 확인할 수 있어.</div></div><section class="playground" data-playground><div class="playground-head"><strong>직접 수정하고 실행하기</strong><span class="runtime-tag" data-runtime>실행 환경 확인 중</span></div><textarea class="editor" spellcheck="false" aria-label="코드 편집기">'+safe(sample.code)+'</textarea><label class="stdin-label" for="stdin-'+activeLesson+'-'+j+'">프로그램 입력값 (stdin · 선택)</label><textarea class="stdin" id="stdin-'+activeLesson+'-'+j+'" data-stdin spellcheck="false" placeholder="scanf, input 등으로 읽을 값을 입력해."></textarea><p class="privacy-note">외부 실행 서버를 사용하는 언어는 코드와 입력값이 Judge0 서버로 전송돼. 비밀번호나 API 키 같은 민감정보는 입력하지 마.</p><div class="runbar"><span class="runhint" data-runhint>코드를 수정한 뒤 실행 버튼을 눌러 봐.</span><button class="action" type="button" data-run>▶ 실행하기</button></div><pre class="output" data-output>실행 결과가 여기에 표시돼.</pre><iframe class="preview" title="HTML 미리보기" sandbox="allow-scripts" hidden></iframe></section><div class="panel"><h3>코드 읽는 순서</h3><p>① 프로그램이 시작되는 위치를 찾아. ② 값이 어디에서 만들어지는지 확인해. ③ 조건이나 함수가 있다면 어떤 경우에 실행되는지 살펴봐. ④ 마지막으로 화면이나 출력에 어떤 결과가 나타나는지 예상해.</p></div>'));out.push(slide("코드 한 줄씩 분석하기","LINE BY LINE", "예제 코드를 한 번에 외우지 말고 역할별로 나눠서 이해해.",'<div class="numbered"><div>선언부: 프로그램에서 사용할 데이터와 도구를 준비하는 부분이야.</div><div>처리부: 입력값을 읽거나 조건을 검사하고 실제 작업을 수행해.</div><div>분기부: 상황에 따라 서로 다른 동작을 선택할 수 있어.</div><div>출력부: 계산하거나 처리한 결과를 사용자 또는 다음 단계에 전달해.</div></div><div class="task"><strong>스스로 확인하기</strong><p>예제에서 숫자 90을 40으로 바꾸면 어떤 결과가 나올까? 바뀌는 줄과 그대로 유지되는 줄을 구분해서 설명해 봐.</p></div>'));out.push(slide("직접 만들어 보는 실습","PRACTICE", "이제 배운 개념을 사용해서 직접 작은 프로그램을 만들어 보자.",'<div class="task"><strong>실습 과제</strong><p>'+safe(ch.exercise)+'</p></div><div class="panel"><h3>실습 체크리스트</h3><div class="numbered"><div>요구사항을 한 문장으로 정리했어?</div><div>필요한 데이터와 처리 단계를 구분했어?</div><div>정상 입력과 경계 조건을 각각 확인했어?</div><div>실행 결과가 예상과 일치하는지 확인했어?</div></div></div>'));out.push(slide("챕터 마무리 문제","CHECK YOUR UNDERSTANDING","학습한 내용을 확인하는 문제를 풀어봐. 모든 문제를 맞히지 못해도 해설을 읽고 다시 시도할 수 있어.",quizHTML(ch.quiz,"ch-"+index+"-"+j,"챕터 확인 문제")));});out.push(slide((index+1)+"강 전체 정리","COURSE SUMMARY",lesson.summary,'<div class="concept"><h3>이번 강의에서 기억할 것</h3><p>핵심 개념을 말로 설명하고, 예제의 각 단계가 필요한 이유를 설명할 수 있는지 확인해. 다른 입력값으로 바꿔도 스스로 결과를 예상할 수 있어야 해.</p></div><div class="panel"><h3>복습 방법</h3><p>각 챕터의 목표를 다시 읽고, 예제 코드를 보지 않은 상태에서 구조를 재현해 봐. 막히는 부분은 해당 챕터로 돌아가 다시 학습하면 돼.</p></div>'));out.push(slide((index+1)+"강 종합 평가","FINAL ASSESSMENT","이번 강의에서 배운 내용을 종합적으로 확인해. 70점 이상이면 강의가 완료돼.",quizHTML(lesson.finalQuiz,"final-"+index,"강의 종합 평가")));return out}
+function buildSteps(lesson,index){const out=[];lesson.chapters.forEach((ch,j)=>{const sample=sampleFor(topic,course.group,ch.title);out.push(slide((index+1)+"-"+(j+1)+" "+ch.title,"CHAPTER "+(j+1)+" · 개념 시작",ch.body,'<div class="concept"><h3>이번 챕터의 학습 목표</h3><p>'+safe(ch.objective)+'</p></div><div class="panel"><h3>먼저 생각해보기</h3><p>'+safe("이 개념이 없다면 "+topic+"으로 어떤 문제를 해결하기 어려울까? 실제로 필요한 상황을 한 가지 떠올려 봐.")+'</p></div>'));out.push(slide(ch.title+"의 핵심 원리","핵심 개념 자세히 보기",ch.body+" "+course.description+" 이 개념을 사용할 때는 문법 자체뿐 아니라 실행 순서, 데이터의 형태, 예상 가능한 결과를 함께 확인해야 해.",'<div class="numbered"><div>목적을 먼저 확인하고 어떤 문제를 해결하는 기능인지 정리해.</div><div>입력과 처리 과정, 출력 또는 상태 변화를 구분해.</div><div>정상적인 경우뿐 아니라 비어 있는 값이나 경계 조건도 생각해.</div><div>작은 예제로 실행한 다음 결과를 직접 검증해.</div></div>'));out.push(slide("실제 코드로 확인하기","CODE WALKTHROUGH", "아래는 "+topic+" 문법을 사용한 예제야. 코드를 위에서 아래로 읽고 각 줄이 어떤 역할을 하는지 확인해.",'<div class="code-wrap"><div class="code-top"><span>'+safe(sample.lang)+' · example</span><button class="copy" type="button" data-copy>코드 복사</button></div><pre><code>'+safe(sample.code)+'</code></pre><div class="code-note">코드를 직접 수정해 볼 수 있어. 아래 결과는 이 챕터의 기본 예제에 대해 미리 준비한 예상 결과야.</div></div><section class="playground" data-playground><div class="playground-head"><strong>코드 편집 및 예제 결과</strong><span class="runtime-tag" data-runtime>예상 결과</span></div><textarea class="editor" spellcheck="false" aria-label="코드 편집기">'+safe(sample.code)+'</textarea><div class="runbar"><span class="runhint" data-runhint>아래는 기본 예제 코드의 예상 결과야. 코드를 수정해도 결과는 자동 계산되지 않아.</span><button class="action" type="button" data-run>예제 결과 보기</button></div><pre class="output" data-output>예제 결과를 확인하려면 버튼을 눌러 줘.</pre><p class="privacy-note">이 결과는 실제 컴파일이나 실행으로 얻은 값이 아니야. 실제 코드 실행 기능은 추후 연결할 예정이야.</p></section><div class="panel"><h3>코드 읽는 순서</h3><p>① 프로그램이 시작되는 위치를 찾아. ② 값이 어디에서 만들어지는지 확인해. ③ 조건이나 함수가 있다면 어떤 경우에 실행되는지 살펴봐. ④ 마지막으로 화면이나 출력에 어떤 결과가 나타나는지 예상해.</p></div>'));out.push(slide("코드 한 줄씩 분석하기","LINE BY LINE", "예제 코드를 한 번에 외우지 말고 역할별로 나눠서 이해해.",'<div class="numbered"><div>선언부: 프로그램에서 사용할 데이터와 도구를 준비하는 부분이야.</div><div>처리부: 입력값을 읽거나 조건을 검사하고 실제 작업을 수행해.</div><div>분기부: 상황에 따라 서로 다른 동작을 선택할 수 있어.</div><div>출력부: 계산하거나 처리한 결과를 사용자 또는 다음 단계에 전달해.</div></div><div class="task"><strong>스스로 확인하기</strong><p>예제에서 숫자 90을 40으로 바꾸면 어떤 결과가 나올까? 바뀌는 줄과 그대로 유지되는 줄을 구분해서 설명해 봐.</p></div>'));out.push(slide("직접 만들어 보는 실습","PRACTICE", "이제 배운 개념을 사용해서 직접 작은 프로그램을 만들어 보자.",'<div class="task"><strong>실습 과제</strong><p>'+safe(ch.exercise)+'</p></div><div class="panel"><h3>실습 체크리스트</h3><div class="numbered"><div>요구사항을 한 문장으로 정리했어?</div><div>필요한 데이터와 처리 단계를 구분했어?</div><div>정상 입력과 경계 조건을 각각 확인했어?</div><div>실행 결과가 예상과 일치하는지 확인했어?</div></div></div>'));out.push(slide("챕터 마무리 문제","CHECK YOUR UNDERSTANDING","학습한 내용을 확인하는 문제를 풀어봐. 모든 문제를 맞히지 못해도 해설을 읽고 다시 시도할 수 있어.",quizHTML(ch.quiz,"ch-"+index+"-"+j,"챕터 확인 문제")));});out.push(slide((index+1)+"강 전체 정리","COURSE SUMMARY",lesson.summary,'<div class="concept"><h3>이번 강의에서 기억할 것</h3><p>핵심 개념을 말로 설명하고, 예제의 각 단계가 필요한 이유를 설명할 수 있는지 확인해. 다른 입력값으로 바꿔도 스스로 결과를 예상할 수 있어야 해.</p></div><div class="panel"><h3>복습 방법</h3><p>각 챕터의 목표를 다시 읽고, 예제 코드를 보지 않은 상태에서 구조를 재현해 봐. 막히는 부분은 해당 챕터로 돌아가 다시 학습하면 돼.</p></div>'));out.push(slide((index+1)+"강 종합 평가","FINAL ASSESSMENT","이번 강의에서 배운 내용을 종합적으로 확인해. 70점 이상이면 강의가 완료돼.",quizHTML(lesson.finalQuiz,"final-"+index,"강의 종합 평가")));return out}
 function quizHTML(qs,id,label){return '<section class="quiz" data-quiz="'+id+'"><h3>'+label+'</h3>'+qs.map((q,i)=>'<div class="question"><p>'+(i+1)+'. '+safe(q.question)+'</p>'+q.options.map((o,j)=>'<label class="option"><input type="radio" name="'+id+'-'+i+'" value="'+j+'">'+safe(o)+'</label>').join("")+'<div class="feedback" id="fb-'+id+'-'+i+'"></div></div>').join("")+'<button class="action" type="button" data-grade="'+id+'">답안 제출</button><div class="score" id="score-'+id+'"></div></section>'}
 function updateOverview(){const total=course.lessons.reduce((n,l,i)=>n+buildSteps(l,i).length,0);const done=Object.values(progress).filter(Boolean).length;document.getElementById("doneCount").textContent=done;document.getElementById("progressBar").style.width=Math.min(100,done/total*100)+"%"}
 if(!course){app.innerHTML='<div class="empty"><h2>학습 과정을 찾을 수 없어.</h2><a href="./catalog.html">라이브러리로 돌아가기</a></div>'}else{
@@ -165,103 +165,56 @@ const list=document.getElementById("lessons");course.lessons.forEach((lesson,i)=
 function openLesson(i){activeLesson=i;steps=buildSteps(course.lessons[i],i);stepIndex=0;reader.classList.add("show");reader.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";document.getElementById("readerCourse").textContent=topic+" · "+(i+1)+"강 "+course.lessons[i].title;renderStep();if(document.fullscreenElement!==reader&&reader.requestFullscreen){reader.requestFullscreen().then(()=>{document.getElementById("fullscreenToggle").textContent="전체 화면 종료 ⛶"}).catch(()=>{document.getElementById("fullscreenToggle").textContent="전체 화면 ⛶";document.getElementById("readerSubtitle").textContent="브라우저에서 전체 화면을 허용하지 않아 페이지 전체 화면으로 표시 중이야."})}else if(!reader.requestFullscreen){document.getElementById("readerSubtitle").textContent="이 브라우저는 전체 화면 기능을 지원하지 않아 페이지 전체 화면으로 표시 중이야."}}
 function closeReader(){if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen().catch(()=>{})}reader.classList.remove("show");reader.setAttribute("aria-hidden","true");document.body.style.overflow="";document.getElementById("fullscreenToggle").textContent="전체 화면 ⛶";if(course){const status=document.getElementById("status-"+activeLesson);if(status)status.textContent=progress[activeLesson+":final"]?"강의 완료":"학습 중"}}
 function renderStep(){const step=steps[stepIndex];readerContent.innerHTML='<div class="step-label">'+safe(step.label)+'</div><h1>'+safe(step.title)+'</h1><p class="lead">'+safe(step.body)+'</p>'+step.extra;document.getElementById("readerSubtitle").textContent=(activeLesson+1)+"강 · "+course.lessons[activeLesson].title;document.getElementById("stepCount").textContent=(stepIndex+1)+" / "+steps.length;document.getElementById("readerBar").style.width=((stepIndex+1)/steps.length*100)+"%";document.getElementById("prevStep").disabled=stepIndex===0;document.getElementById("prevStep").style.opacity=stepIndex===0?".4":"1";document.getElementById("nextStep").textContent=stepIndex===steps.length-1?"강의 목록으로":"다음 →";document.getElementById("readerScroll").scrollTop=0}
-const JUDGE0_BASE="https://ce.judge0.com";
-let judge0LanguagesPromise=null;
-const judge0Patterns={
-"C":/^C \(GCC 14\.1\.0\)/,
-"C++":/^C\+\+ \(GCC 14\.1\.0\)/,
-"C#":/^C# \(Mono 6\.6/,
-"Python":/^Python \(3\.12\.5\)/,
-"Java":/^Java \(JDK 17/,
-"JavaScript":/^JavaScript \(Node\.js 22/,
-"TypeScript":/^TypeScript \(5\.6/,
-"Go":/^Go \(1\.23/,
-"Rust":/^Rust \(1\.85/,
-"Ruby":/^Ruby \(2\.7/,
-"PHP":/^PHP \(8\.3/,
-"Swift":/^Swift \(5\.2/,
-"Kotlin":/^Kotlin \(2\.1/,
-"Dart":/^Dart \(2\.19/,
-"Lua":/^Lua \(5\.3/,
-"R":/^R \(4\.4/,
-"Scala":/^Scala \(3\.4/,
-"Perl":/^Perl \(5\.28/,
-"Visual Basic":/^Visual Basic\.Net/,
-"Haskell":/^Haskell \(GHC/,
-"OCaml":/^OCaml/,
-"F#":/^F# \(/,
-"Clojure":/^Clojure \(/,
-"Elixir":/^Elixir \(/,
-"Erlang":/^Erlang \(/,
-"Common Lisp":/^Common Lisp \(/,
-"D":/^D \(DMD/,
-"x86 Assembly":/^Assembly \(NASM/,
-"x86-64 Assembly":/^Assembly \(NASM/,
-"Fortran":/^Fortran \(/,
-"COBOL":/^COBOL \(/,
-"Pascal":/^Pascal \(/,
-"SQL":/^SQL \(SQLite/,
-"Octave":/^Octave \(/,
-"Prolog":/^Prolog \(/,
-"Bash":/^Bash \(/
-};
-async function getJudge0Languages(){
-if(!judge0LanguagesPromise)judge0LanguagesPromise=fetch(JUDGE0_BASE+"/languages/").then(r=>{if(!r.ok)throw new Error("언어 목록을 불러오지 못했어 ("+r.status+")");return r.json()});
-return judge0LanguagesPromise;
+function expectedExampleOutput(language,sample,chapterTitle){
+const title=chapterTitle.toLowerCase(),code=sample.code;
+const has=(re)=>re.test(title);
+if(language==="C"||language==="Python"){
+if(has(/변수|상수|자료형|이름 규칙|숫자|문자열|불리언|형 변환/))return language==="C"?"20 87.5 A":"CODIX 20 True";
+if(has(/sizeof|범위/))return "int: 4 bytes\ndouble: 8 bytes\n※ 자료형 크기는 시스템과 컴파일러에 따라 달라질 수 있어.";
+if(has(/연산자|표현식|산술|비교|논리|증감|비트/))return language==="C"?"sum = 13\nremainder = 1\na > b: 1":"합계: 3,600원";
+if(has(/조건|if|switch/))return "통과";
+if(has(/반복|while|for/))return "1\n2\n3\n4\n5";
+if(has(/배열|리스트|컬렉션/))return "80\n90\n100";
+if(has(/문자열/))return "Hello, CODIX!";
+if(has(/함수/))return "7";
+if(has(/딕셔너리|집합/))return "Mina\n95";
+if(has(/포인터|주소/))return "value = 42";
+if(has(/구조체|공용체/))return "Mina: 95";
+if(has(/동적|메모리/))return "42";
+if(has(/파일|입출력/))return "CODIX Academy";
+if(has(/예외|오류/))return "예시 입력: 10\n결과: 10";
+if(has(/클래스|객체/))return "안녕, 나는 Mina이야.";
 }
-async function getJudge0Runtime(name){
-const pattern=judge0Patterns[name];if(!pattern)return null;
-const languages=await getJudge0Languages();return languages.find(x=>pattern.test(x.name))||null;
+const patterns=[
+[/score\s*=\s*90|score\s*=\s*85|score\s*>=\s*60|점수|조건/,"통과"],
+[/Hello, CODIX|Hello, World|hello/i,"Hello, CODIX!"],
+[/range\(1,\s*6\)|i\s*<=\s*5|반복문|반복/,"1\n2\n3\n4\n5"],
+[/scores\s*=\s*\[80,\s*90,\s*100\]|scores\s*<-\s*c\(80,\s*90,\s*100\)/,"80\n90\n100"],
+[/add\(3,\s*4\)|3\s*\+\s*4/,"7"],
+[/1200\s*\*\s*3|price\s*\*\s*count/,"합계: 3,600원"],
+[/CODIX.*20|name.*CODIX/,"CODIX 20"],
+[/Mina|Student/,"Mina\n95"]
+];
+for(const [re,value] of patterns)if(re.test(code+" "+chapterTitle))return value;
+if(language==="HTML"||language==="CSS"||/JSX|TSX|Vue|Svelte|Astro|SCSS|Sass|Less/.test(language))return "브라우저 미리보기 예제야.\n화면 구성과 스타일이 표시되는 형태를 확인해 봐.";
+if(/SQL|PL\/SQL|T-SQL|PL\/pgSQL|GraphQL|SPARQL|Cypher|XQuery|XPath|Datalog/.test(language))return "예상 결과 표\n┌────┬────────┐\n│ id │ name   │\n├────┼────────┤\n│  1 │ Mina   │\n│  2 │ Joon   │\n└────┴────────┘\n※ 쿼리 예시를 설명하기 위한 샘플 데이터야.";
+if(/HLSL|GLSL|ShaderLab|WGSL/.test(language))return "예상 화면: 셰이더가 지정한 색상과 조명 효과가 적용된 도형.\n※ 실제 GPU 렌더링 결과는 아니야.";
+if(/Verilog|SystemVerilog|VHDL|Chisel|SystemC|Assembly|WebAssembly/.test(language))return "예상 상태 변화:\n입력 → 연산/명령 처리 → 결과 갱신\n※ 개념을 설명하는 예시 흐름이야.";
+if(has(/함수|메서드/))return "함수 호출 → 처리 완료 → 반환값 7";
+if(has(/조건|분기/))return "조건이 참이므로 참(true) 분기가 선택돼.";
+if(has(/반복|루프/))return "반복 1회\n반복 2회\n반복 3회\n반복 종료";
+if(has(/배열|리스트|컬렉션/))return "첫 번째 값: 80\n두 번째 값: 90\n세 번째 값: 100";
+if(has(/변수|자료형|상수/))return "name = CODIX\nscore = 90";
+return "예시 흐름:\n1. 예제에서 입력과 초기값을 준비해.\n2. 해당 챕터의 문법으로 값을 처리해.\n3. 처리된 결과를 출력하거나 상태로 확인해.\n\n※ 이 언어의 실제 실행 결과가 아니라, 챕터 개념을 설명하는 예상 결과 예시야.";
 }
-const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-async function runOnJudge0(language,code,stdin){
-const runtime=await getJudge0Runtime(language);
-if(!runtime)return {unsupported:true};
-const created=await fetch(JUDGE0_BASE+"/submissions/?base64_encoded=false&wait=false",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({source_code:code,language_id:runtime.id,stdin,cpu_time_limit:2,cpu_extra_time:0.5,wall_time_limit:6,memory_limit:128000,stack_limit:64000,max_processes_and_threads:20,enable_network:false,max_file_size:1024})});
-if(!created.ok){const detail=await created.text().catch(()=>"");throw new Error("실행 서버가 요청을 거부했어 ("+created.status+"). "+detail.slice(0,300))}
-const job=await created.json();if(!job.token)throw new Error("실행 작업 번호를 받지 못했어.");
-for(let n=0;n<24;n++){
-await delay(650);
-const response=await fetch(JUDGE0_BASE+"/submissions/"+encodeURIComponent(job.token)+"?base64_encoded=false&fields=stdout,stderr,compile_output,status,time,memory,exit_code,message");
-if(!response.ok)throw new Error("실행 결과를 가져오지 못했어 ("+response.status+")");
-const result=await response.json();
-if(result.status&&result.status.id>2){
-const lines=[];
-if(result.compile_output)lines.push("컴파일 메시지:\n"+result.compile_output.trimEnd());
-if(result.stdout)lines.push("표준 출력:\n"+result.stdout.trimEnd());
-if(result.stderr)lines.push("표준 오류:\n"+result.stderr.trimEnd());
-if(result.message)lines.push("실행 메시지:\n"+result.message);
-lines.push("상태: "+result.status.description);
-if(result.time)lines.push("실행 시간: "+result.time+"초");
-return {text:lines.join("\n\n")||"실행은 끝났지만 출력은 없어.",runtime:runtime.name};
-}
-}
-throw new Error("실행 대기 시간이 길어져서 중단했어. 잠시 후 다시 실행해 줘.");
-}
-async function runPlayground(box){
-const editor=box.querySelector(".editor"),output=box.querySelector("[data-output]"),tag=box.querySelector("[data-runtime]"),hint=box.querySelector("[data-runhint]"),preview=box.querySelector("iframe.preview"),run=box.querySelector("[data-run]"),stdin=box.querySelector("[data-stdin]")?.value||"",code=editor.value;
-output.textContent="실행 중...";run.disabled=true;run.textContent="실행 중…";
-try{
-if(code.length>20000||stdin.length>4000)throw new Error("코드는 20,000자, 입력값은 4,000자 이하로 작성해 줘.");
-if(topic==="JavaScript"){
-tag.textContent="JavaScript · 격리 브라우저";
-const frame=document.createElement("iframe");frame.setAttribute("sandbox","allow-scripts");frame.hidden=true;document.body.append(frame);
-const payload=JSON.stringify(code).replace(/</g,"\\u003c");
-frame.srcdoc='<script>const send=(...v)=>parent.postMessage({codixOutput:v.map(x=>String(x)).join(" ")}, "*");console.log=send;console.error=send;try{(new Function('+payload+'))()}catch(e){send("오류: "+e.message)}<\/script>';
-const handler=e=>{if(e.source===frame.contentWindow&&e.data&&typeof e.data.codixOutput==="string"){output.textContent=e.data.codixOutput;window.removeEventListener("message",handler);frame.remove()}};
-window.addEventListener("message",handler);setTimeout(()=>{window.removeEventListener("message",handler);if(frame.isConnected){output.textContent="실행 시간이 초과됐거나 출력이 없어.";frame.remove()}},2500);
-}else if(topic==="HTML"||topic==="CSS"){
-tag.textContent=topic+" · 브라우저 미리보기";preview.hidden=false;
-preview.srcdoc=topic==="HTML"?code:'<style>'+code.replace(/<\/style/gi,"")+'</style><main class="card"><h2>CSS 미리보기</h2><p>스타일을 수정하면 이 영역에 반영돼.</p></main>';
-output.textContent="미리보기를 아래 프레임에 표시했어.";
-}else{
-tag.textContent="Judge0 · 실행 서버";hint.textContent="실제 컴파일러/인터프리터로 실행 중이야. 코드와 입력값이 Judge0 서버로 전송돼.";
-const result=await runOnJudge0(topic,code,stdin);
-if(result.unsupported){tag.textContent="실행기 미연결";output.textContent=topic+"은 현재 연결된 실행 서버의 지원 목록에 없어. 코드는 편집·복사할 수 있지만 실제 실행 결과는 제공하지 않아.";hint.textContent="이 언어 전용 런타임을 추가로 연결해야 해."}
-else{tag.textContent=result.runtime;output.textContent=result.text;hint.textContent="실제 실행 결과야. 컴파일 오류와 표준 오류도 함께 표시해."}
-}
-}catch(e){output.textContent="실행 환경 오류:\n"+String(e&&e.message||e);if(String(e).includes("언어 목록"))judge0LanguagesPromise=null}
-finally{run.disabled=false;run.textContent="▶ 다시 실행"}
+function runPlayground(box){
+const output=box.querySelector("[data-output]"),tag=box.querySelector("[data-runtime]"),hint=box.querySelector("[data-runhint]"),run=box.querySelector("[data-run]");
+const chapterTitle=steps[stepIndex]?.title||"";
+const sample=sampleFor(topic,course.group,chapterTitle.replace(/^\d+-\d+\s+/,""));
+tag.textContent="예상 결과 · 실행 아님";
+output.textContent=expectedExampleOutput(topic,sample,chapterTitle);
+hint.textContent="기본 예제 기준으로 준비한 예상 결과야. 코드를 수정했다면 결과도 달라질 수 있어.";
+run.textContent="예제 결과 다시 보기";
 }
 document.addEventListener("click",e=>{const run=e.target.closest("[data-run]");if(run)runPlayground(run.closest("[data-playground]"))});
 function grade(id,qs){const root=document.querySelector('[data-quiz="'+id+'"]');let score=0,answered=0;qs.forEach((q,i)=>{const selected=root.querySelector('input[name="'+id+"-"+i+'"]:checked');const out=document.getElementById("fb-"+id+"-"+i);if(selected){answered++;const ok=Number(selected.value)===q.answer;if(ok)score++;out.textContent=ok?("정답 · "+q.explanation):("오답 분석 · 정답은 "+q.options[q.answer]+"이야. "+q.explanation+" 네가 고른 답: "+q.options[Number(selected.value)]);out.style.color=ok?"#347448":"#a65e38"}else{out.textContent="답을 선택해 줘.";out.style.color="#a65e38"}});const percent=Math.round(score/qs.length*100);const passed=answered===qs.length&&percent>=70;document.getElementById("score-"+id).textContent="점수 "+score+"/"+qs.length+" · "+percent+"%"+(passed?" · 통과했어!":" · 70% 이상이면 통과야.");if(passed){if(id.startsWith("final-")){progress[activeLesson+":final"]=true;document.getElementById("status-"+activeLesson).textContent="강의 완료"}else{const p=id.split("-");progress[activeLesson+":"+p[2]]=true}save();updateOverview()}}
