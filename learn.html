@@ -7,7 +7,7 @@
 @media(max-width:700px){.lesson-list{grid-template-columns:1fr}.hero{padding:23px 19px}.reader{grid-template-rows:60px 1fr 74px}.reader-progress{top:59px}.reader-head{gap:9px}.reader-brand{display:none}.reader-content{padding-top:28px}.reader-content h1{font-size:31px}.reader-foot{padding:0 12px}.foot-actions button{min-width:88px;padding:10px}.step-count{font-size:10px}}
 </style></head><body><header><div class="nav"><a class="brand" href="./index.html">CODIX<b>.</b></a><a class="back" href="./catalog.html">← 라이브러리</a></div></header><main id="app"><div class="empty">학습 과정을 불러오는 중이야.</div></main>
 <section class="reader" id="reader" aria-hidden="true"><div class="reader-head"><div class="reader-brand">CODIX<b>.</b></div><div class="reader-meta"><strong id="readerCourse">강의</strong><span id="readerSubtitle">전체 화면 학습 모드</span></div><button class="close" id="closeReader">나가기 ✕</button></div><div class="reader-progress"><i id="readerBar"></i></div><div class="reader-scroll" id="readerScroll"><article class="reader-content" id="readerContent"></article></div><footer class="reader-foot"><span class="step-count" id="stepCount">1 / 1</span><div class="foot-actions"><button class="action secondary" id="prevStep">← 이전</button><button class="action" id="nextStep">다음 →</button></div></footer></section>
-<script src="./course-data.js"></script><script>
+<script src="./course-data.js"><\/script><script>
 const app=document.getElementById("app"),topic=new URLSearchParams(location.search).get("topic"),course=window.CODIX_COURSES.buildCourse(topic||"");
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const key="codix-progress-v2:"+topic;let progress={};try{progress=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch(e){}const save=()=>localStorage.setItem(key,JSON.stringify(progress));
@@ -91,35 +91,35 @@ const extraSamples={
 "Forth":[': GREET ." Hello, CODIX!" ;\nGREET','Forth'],
 "Blockly":['// Blockly 생성 JavaScript 예시\nlet score = 90;\nif (score >= 60) {\n  console.log("통과");\n} else {\n  console.log("다시 도전");\n}','Blockly'],
 "Logo":['REPEAT 4 [FORWARD 100 RIGHT 90]','Logo']
+,
+"Dart":['void main() {\n  const score = 90;\n  print(score >= 60 ? "통과" : "다시 도전");\n}','Dart'],
+"SCSS":['$accent: #5668e9;\n.card {\n  padding: 1.5rem;\n  background: lighten($accent, 35%);\n  h2 { color: $accent; }\n}','SCSS'],
+"Sass":['$accent: #5668e9\n.card\n  padding: 1.5rem\n  color: $accent','Sass'],
+"Less":['@accent: #5668e9;\n.card {\n  padding: 24px;\n  color: @accent;\n}','Less'],
+"JSX":['function Greeting({ name }) {\n  return <h1>안녕, {name}!</h1>;\n}\n\nexport default function App() {\n  return <Greeting name="CODIX" />;\n}','JSX'],
+"TSX":['type Props = { name: string };\n\nfunction Greeting({ name }: Props) {\n  return <h1>안녕, {name}!</h1>;\n}\n\nexport default Greeting;','TSX'],
+"Vue SFC":['<script setup>\nimport { ref } from "vue";\nconst count = ref(0);\n<\/script>\n\n<template>\n  <button @click="count++">클릭 {{ count }}</button>\n</template>','Vue SFC'],
+"Svelte":['<script>\n  let count = 0;\n<\/script>\n\n<button on:click={() => count += 1}>클릭 {count}</button>','Svelte'],
+"Astro":['---\nconst title = "CODIX Academy";\n---\n<html lang="ko">\n  <h1>{title}</h1>\n  <p>배우고 직접 만들어 봐.</p>\n</html>','Astro'],
+"Elm":['module Main exposing (main)\nimport Html exposing (text)\n\nmain =\n    text "Hello, CODIX!"','Elm'],
+"PureScript":['module Main where\nimport Prelude\nimport Effect.Console (log)\n\nmain = log "Hello, CODIX!"','PureScript'],
+"CoffeeScript":['score = 90\nif score >= 60\n  console.log "통과"\nelse\n  console.log "다시 도전"','CoffeeScript'],
+"x86 Assembly":['section .text\nglobal _start\n_start:\n    mov eax, 1          ; exit system call\n    xor ebx, ebx        ; status 0\n    int 0x80','x86 Assembly'],
+"x86-64 Assembly":['section .text\nglobal _start\n_start:\n    mov eax, 60         ; exit syscall\n    xor edi, edi        ; status 0\n    syscall','x86-64 Assembly'],
+"ARM Assembly":['.global _start\n_start:\n    mov r0, #0\n    mov r7, #1\n    svc #0','ARM Assembly'],
+"AArch64 Assembly":['.global _start\n_start:\n    mov x0, #0\n    mov x8, #93\n    svc #0','AArch64 Assembly'],
+"RISC-V Assembly":['.globl _start\n_start:\n    li a0, 0\n    li a7, 93\n    ecall','RISC-V Assembly'],
+"WebAssembly":[';; WebAssembly text format (WAT)\n(module\n  (func (export "answer") (result i32)\n    i32.const 42))','WebAssembly'],
+"PL/SQL":['DECLARE\n  v_score NUMBER := 90;\nBEGIN\n  IF v_score >= 60 THEN\n    DBMS_OUTPUT.PUT_LINE("통과");\n  ELSE\n    DBMS_OUTPUT.PUT_LINE("다시 도전");\n  END IF;\nEND;','PL/SQL'],
+"T-SQL":['DECLARE @score INT = 90;\nIF @score >= 60\n  PRINT N"통과";\nELSE\n  PRINT N"다시 도전";','T-SQL'],
+"PL/pgSQL":['DO $$\nDECLARE score integer := 90;\nBEGIN\n  IF score >= 60 THEN\n    RAISE NOTICE \'통과\';\n  ELSE\n    RAISE NOTICE \'다시 도전\';\n  END IF;\nEND $$;','PL/pgSQL'],
+"Wolfram Language":['scores = {80, 90, 100};\nMean[scores]\nMap[If[# >= 60, "통과", "다시 도전"] &, scores]','Wolfram Language'],
+"SAS":['data scores;\n  input name $ score;\n  datalines;\nMina 90\nJoon 55\n;\nrun;\nproc print data=scores;\n  where score >= 60;\nrun;','SAS'],
+"Stata":['clear\ninput score\n90\n55\n80\nend\nsummarize score\ngenerate passed = score >= 60\nlist score passed','Stata'],
+"APL":['scores ← 80 90 100\n(+/scores) ÷ ⍴scores','APL'],
+"J":['scores =. 80 90 100\n(+/ scores) % # scores','J'],
+"Scratch":['when green flag clicked\nset [score v] to (90)\nif <(score) >= (60)> then\n  say [통과]\nelse\n  say [다시 도전]','Scratch']
 };
-
-"Dart":['void main() {\\n  const score = 90;\\n  print(score >= 60 ? "통과" : "다시 도전");\\n}','Dart'],
-"SCSS":['$accent: #5668e9;\\n.card {\\n  padding: 1.5rem;\\n  background: lighten($accent, 35%);\\n  h2 { color: $accent; }\\n}','SCSS'],
-"Sass":['$accent: #5668e9\\n.card\\n  padding: 1.5rem\\n  color: $accent','Sass'],
-"Less":['@accent: #5668e9;\\n.card {\\n  padding: 24px;\\n  color: @accent;\\n}','Less'],
-"JSX":['function Greeting({ name }) {\\n  return <h1>안녕, {name}!</h1>;\\n}\\n\\nexport default function App() {\\n  return <Greeting name="CODIX" />;\\n}','JSX'],
-"TSX":['type Props = { name: string };\\n\\nfunction Greeting({ name }: Props) {\\n  return <h1>안녕, {name}!</h1>;\\n}\\n\\nexport default Greeting;','TSX'],
-"Vue SFC":['<script setup>\\nimport { ref } from "vue";\\nconst count = ref(0);\\n</script>\\n\\n<template>\\n  <button @click="count++">클릭 {{ count }}</button>\\n</template>','Vue SFC'],
-"Svelte":['<script>\\n  let count = 0;\\n</script>\\n\\n<button on:click={() => count += 1}>클릭 {count}</button>','Svelte'],
-"Astro":['---\\nconst title = "CODIX Academy";\\n---\\n<html lang="ko">\\n  <h1>{title}</h1>\\n  <p>배우고 직접 만들어 봐.</p>\\n</html>','Astro'],
-"Elm":['module Main exposing (main)\\nimport Html exposing (text)\\n\\nmain =\\n    text "Hello, CODIX!"','Elm'],
-"PureScript":['module Main where\\nimport Prelude\\nimport Effect.Console (log)\\n\\nmain = log "Hello, CODIX!"','PureScript'],
-"CoffeeScript":['score = 90\\nif score >= 60\\n  console.log "통과"\\nelse\\n  console.log "다시 도전"','CoffeeScript'],
-"x86 Assembly":['section .text\\nglobal _start\\n_start:\\n    mov eax, 1          ; exit system call\\n    xor ebx, ebx        ; status 0\\n    int 0x80','x86 Assembly'],
-"x86-64 Assembly":['section .text\\nglobal _start\\n_start:\\n    mov eax, 60         ; exit syscall\\n    xor edi, edi        ; status 0\\n    syscall','x86-64 Assembly'],
-"ARM Assembly":['.global _start\\n_start:\\n    mov r0, #0\\n    mov r7, #1\\n    svc #0','ARM Assembly'],
-"AArch64 Assembly":['.global _start\\n_start:\\n    mov x0, #0\\n    mov x8, #93\\n    svc #0','AArch64 Assembly'],
-"RISC-V Assembly":['.globl _start\\n_start:\\n    li a0, 0\\n    li a7, 93\\n    ecall','RISC-V Assembly'],
-"WebAssembly":[';; WebAssembly text format (WAT)\\n(module\\n  (func (export "answer") (result i32)\\n    i32.const 42))','WebAssembly'],
-"PL/SQL":['DECLARE\\n  v_score NUMBER := 90;\\nBEGIN\\n  IF v_score >= 60 THEN\\n    DBMS_OUTPUT.PUT_LINE("통과");\\n  ELSE\\n    DBMS_OUTPUT.PUT_LINE("다시 도전");\\n  END IF;\\nEND;','PL/SQL'],
-"T-SQL":['DECLARE @score INT = 90;\\nIF @score >= 60\\n  PRINT N"통과";\\nELSE\\n  PRINT N"다시 도전";','T-SQL'],
-"PL/pgSQL":['DO $$\\nDECLARE score integer := 90;\\nBEGIN\\n  IF score >= 60 THEN\\n    RAISE NOTICE \'통과\';\\n  ELSE\\n    RAISE NOTICE \'다시 도전\';\\n  END IF;\\nEND $$;','PL/pgSQL'],
-"Wolfram Language":['scores = {80, 90, 100};\\nMean[scores]\\nMap[If[# >= 60, "통과", "다시 도전"] &, scores]','Wolfram Language'],
-"SAS":['data scores;\\n  input name $ score;\\n  datalines;\\nMina 90\\nJoon 55\\n;\\nrun;\\nproc print data=scores;\\n  where score >= 60;\\nrun;','SAS'],
-"Stata":['clear\\ninput score\\n90\\n55\\n80\\nend\\nsummarize score\\ngenerate passed = score >= 60\\nlist score passed','Stata'],
-"APL":['scores ← 80 90 100\\n(+/scores) ÷ ⍴scores','APL'],
-"J":['scores =. 80 90 100\\n(+/ scores) % # scores','J'],
-"Scratch":['when green flag clicked\\nset [score v] to (90)\\nif <(score) >= (60)> then\\n  say [통과]\\nelse\\n  say [다시 도전]','Scratch']
 function sampleFor(t,g,chapterTitle=""){
 const name=chapterTitle.toLowerCase();
 if(t==="C"){
