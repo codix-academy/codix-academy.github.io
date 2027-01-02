@@ -92,6 +92,34 @@ const extraSamples={
 "Blockly":['// Blockly 생성 JavaScript 예시\nlet score = 90;\nif (score >= 60) {\n  console.log("통과");\n} else {\n  console.log("다시 도전");\n}','Blockly'],
 "Logo":['REPEAT 4 [FORWARD 100 RIGHT 90]','Logo']
 };
+
+"Dart":['void main() {\\n  const score = 90;\\n  print(score >= 60 ? "통과" : "다시 도전");\\n}','Dart'],
+"SCSS":['$accent: #5668e9;\\n.card {\\n  padding: 1.5rem;\\n  background: lighten($accent, 35%);\\n  h2 { color: $accent; }\\n}','SCSS'],
+"Sass":['$accent: #5668e9\\n.card\\n  padding: 1.5rem\\n  color: $accent','Sass'],
+"Less":['@accent: #5668e9;\\n.card {\\n  padding: 24px;\\n  color: @accent;\\n}','Less'],
+"JSX":['function Greeting({ name }) {\\n  return <h1>안녕, {name}!</h1>;\\n}\\n\\nexport default function App() {\\n  return <Greeting name="CODIX" />;\\n}','JSX'],
+"TSX":['type Props = { name: string };\\n\\nfunction Greeting({ name }: Props) {\\n  return <h1>안녕, {name}!</h1>;\\n}\\n\\nexport default Greeting;','TSX'],
+"Vue SFC":['<script setup>\\nimport { ref } from "vue";\\nconst count = ref(0);\\n</script>\\n\\n<template>\\n  <button @click="count++">클릭 {{ count }}</button>\\n</template>','Vue SFC'],
+"Svelte":['<script>\\n  let count = 0;\\n</script>\\n\\n<button on:click={() => count += 1}>클릭 {count}</button>','Svelte'],
+"Astro":['---\\nconst title = "CODIX Academy";\\n---\\n<html lang="ko">\\n  <h1>{title}</h1>\\n  <p>배우고 직접 만들어 봐.</p>\\n</html>','Astro'],
+"Elm":['module Main exposing (main)\\nimport Html exposing (text)\\n\\nmain =\\n    text "Hello, CODIX!"','Elm'],
+"PureScript":['module Main where\\nimport Prelude\\nimport Effect.Console (log)\\n\\nmain = log "Hello, CODIX!"','PureScript'],
+"CoffeeScript":['score = 90\\nif score >= 60\\n  console.log "통과"\\nelse\\n  console.log "다시 도전"','CoffeeScript'],
+"x86 Assembly":['section .text\\nglobal _start\\n_start:\\n    mov eax, 1          ; exit system call\\n    xor ebx, ebx        ; status 0\\n    int 0x80','x86 Assembly'],
+"x86-64 Assembly":['section .text\\nglobal _start\\n_start:\\n    mov eax, 60         ; exit syscall\\n    xor edi, edi        ; status 0\\n    syscall','x86-64 Assembly'],
+"ARM Assembly":['.global _start\\n_start:\\n    mov r0, #0\\n    mov r7, #1\\n    svc #0','ARM Assembly'],
+"AArch64 Assembly":['.global _start\\n_start:\\n    mov x0, #0\\n    mov x8, #93\\n    svc #0','AArch64 Assembly'],
+"RISC-V Assembly":['.globl _start\\n_start:\\n    li a0, 0\\n    li a7, 93\\n    ecall','RISC-V Assembly'],
+"WebAssembly":[';; WebAssembly text format (WAT)\\n(module\\n  (func (export "answer") (result i32)\\n    i32.const 42))','WebAssembly'],
+"PL/SQL":['DECLARE\\n  v_score NUMBER := 90;\\nBEGIN\\n  IF v_score >= 60 THEN\\n    DBMS_OUTPUT.PUT_LINE("통과");\\n  ELSE\\n    DBMS_OUTPUT.PUT_LINE("다시 도전");\\n  END IF;\\nEND;','PL/SQL'],
+"T-SQL":['DECLARE @score INT = 90;\\nIF @score >= 60\\n  PRINT N"통과";\\nELSE\\n  PRINT N"다시 도전";','T-SQL'],
+"PL/pgSQL":['DO $$\\nDECLARE score integer := 90;\\nBEGIN\\n  IF score >= 60 THEN\\n    RAISE NOTICE \'통과\';\\n  ELSE\\n    RAISE NOTICE \'다시 도전\';\\n  END IF;\\nEND $$;','PL/pgSQL'],
+"Wolfram Language":['scores = {80, 90, 100};\\nMean[scores]\\nMap[If[# >= 60, "통과", "다시 도전"] &, scores]','Wolfram Language'],
+"SAS":['data scores;\\n  input name $ score;\\n  datalines;\\nMina 90\\nJoon 55\\n;\\nrun;\\nproc print data=scores;\\n  where score >= 60;\\nrun;','SAS'],
+"Stata":['clear\\ninput score\\n90\\n55\\n80\\nend\\nsummarize score\\ngenerate passed = score >= 60\\nlist score passed','Stata'],
+"APL":['scores ← 80 90 100\\n(+/scores) ÷ ⍴scores','APL'],
+"J":['scores =. 80 90 100\\n(+/ scores) % # scores','J'],
+"Scratch":['when green flag clicked\\nset [score v] to (90)\\nif <(score) >= (60)> then\\n  say [통과]\\nelse\\n  say [다시 도전]','Scratch']
 function sampleFor(t,g,chapterTitle=""){
 const name=chapterTitle.toLowerCase();
 if(t==="C"){
