@@ -111,6 +111,26 @@ const q=[
 ];
 return {number:chapterNo,title:chapterTitle,objective,body,example,exercise,quiz:q};
 }
+const learningOutcomes={
+"Core Languages":"변수·조건·반복·함수 등을 조합해 콘솔 프로그램과 작은 도구를 만든다.",
+"Web & App":"문서 구조와 스타일, 이벤트 및 상태를 연결해 반응형 웹 화면을 만든다.",
+"Advanced":"타입·함수·추상화·평가 모델을 이해하고 복잡한 문제를 모듈로 설계한다.",
+"System & Low-Level":"명령어·레지스터·메모리·호출 흐름을 이해하고 저수준 동작을 추적한다.",
+"Database & Data":"데이터 모델과 질의를 설계하고 데이터의 정확성과 일관성을 검증한다.",
+"AI, Science & Mathematics":"수치·통계·알고리즘을 활용해 데이터를 계산하고 결과를 해석한다.",
+"Game & Hardware":"게임 로직·그래픽 파이프라인 또는 디지털 회로의 동작을 모델링하고 검증한다.",
+"Automation & Education":"반복 작업을 안전한 단계로 나누어 자동화하고 입력·오류·결과를 관리한다."
+};
+const prerequisites={
+"Core Languages":"처음 시작해도 돼. 기본적인 컴퓨터 사용법만 알면 충분해.",
+"Web & App":"처음이라면 HTML·CSS 기초부터 시작하고, JavaScript는 프로그래밍 기초를 함께 익혀.",
+"Advanced":"변수·조건·반복·함수와 기본 자료구조를 먼저 익히는 걸 추천해.",
+"System & Low-Level":"C 기초와 2진수·메모리·CPU의 기본 개념이 있으면 좋아.",
+"Database & Data":"표와 데이터의 행·열 개념, 기본 프로그래밍 경험이 도움이 돼.",
+"AI, Science & Mathematics":"기초 수학과 데이터 처리 경험이 있으면 학습이 수월해.",
+"Game & Hardware":"분야에 따라 기초 프로그래밍, 좌표·벡터 또는 논리회로 지식이 필요해.",
+"Automation & Education":"초보자도 시작할 수 있어. Scratch·Blockly부터 추천해."
+};
 function buildCourse(topic){
 const group=Object.keys(groups).find(g=>groups[g].includes(topic));
 if(!group)return null;
@@ -126,7 +146,9 @@ const summary=topic+" "+lessonTitle+" 강의에서 배운 핵심 개념을 정�
 const finalQuiz=chapters.flatMap(ch=>ch.quiz).slice(0,10);
 lessons.push({number:i+1,title:lessonTitle,chapters,summary,finalQuiz});
 }
-return {topic,group,count,description:groupDescriptions[group],lessons};
+const difficulty=group==="Core Languages"||group==="Web & App"||group==="Automation & Education"?"입문~중급":group==="Advanced"||group==="System & Low-Level"?"중급~고급":"초급~고급";
+const estimatedHours=Math.max(3,Math.round(count*0.65));
+return {topic,group,count,description:groupDescriptions[group],learningOutcome:learningOutcomes[group],prerequisites:prerequisites[group],difficulty,estimatedHours,lessons};
 }
 window.CODIX_COURSES={counts,groups,tracks,buildCourse};
 })();
